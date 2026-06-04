@@ -40,6 +40,19 @@ service cloud.firestore {
                         request.resource.data.userId == resource.data.userId;
         allow delete: if isOwner(userId);
       }
+
+      match /folders/{folderId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+                        request.resource.data.name is string &&
+                        request.resource.data.name.size() > 0 &&
+                        request.resource.data.name.size() <= 50;
+        allow update: if isOwner(userId) &&
+                        request.resource.data.name is string &&
+                        request.resource.data.name.size() > 0 &&
+                        request.resource.data.name.size() <= 50;
+        allow delete: if isOwner(userId);
+      }
     }
 
     match /{document=**} {

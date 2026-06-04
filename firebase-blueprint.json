@@ -20,10 +20,22 @@
       "properties": {
         "id": { "type": "string", "description": "Unique note ID" },
         "userId": { "type": "string", "description": "ID of the user who owns the note" },
+        "folderId": { "type": "string", "description": "ID of the folder this note belongs to" },
         "content": { "type": "string", "description": "The content of the note" },
         "createdAt": { "type": "string", "format": "date-time", "description": "When the note was created" }
       },
       "required": ["userId", "content", "createdAt"]
+    },
+    "Folder": {
+      "title": "Folder",
+      "description": "A category for organizing notes",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique folder ID" },
+        "name": { "type": "string", "description": "Name of the folder" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the folder was created" }
+      },
+      "required": ["name", "createdAt"]
     }
   },
   "firestore": {
@@ -34,6 +46,10 @@
     "/users/{userId}/notes/{noteId}": {
       "schema": "Note",
       "description": "User's private notes"
+    },
+    "/users/{userId}/folders/{folderId}": {
+      "schema": "Folder",
+      "description": "User's folders for organizing notes"
     }
   }
 }
